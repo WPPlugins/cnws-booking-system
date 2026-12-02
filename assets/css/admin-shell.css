@@ -1,0 +1,311 @@
+/* Booking admin shell: the same top bar and tabs as Hotel, so the two products feel like one family. */
+.cnwsbooking-shell {
+	margin: 10px 0 18px;
+}
+
+.cnwsbooking-shell__bar {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	min-height: 68px;
+	padding: 10px 24px;
+	border-radius: 10px;
+	background: #111827;
+	color: #fff;
+}
+
+.cnwsbooking-shell__brand {
+	display: flex;
+	flex-direction: column;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.cnwsbooking-shell__brand span {
+	margin-top: 3px;
+	color: #cbd5e1;
+	font-size: 12px;
+	font-weight: 400;
+}
+
+/* The links wrap instead of scrolling, so no label or hover background is ever cut off. */
+.cnwsbooking-shell__nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 4px 0;
+}
+
+.cnwsbooking-shell__nav a {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 38px;
+	padding: 0 18px;
+	font-size: 14px;
+	line-height: 1.2;
+	border-radius: 999px;
+	color: #e5e7eb;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.cnwsbooking-shell__nav a:hover,
+.cnwsbooking-shell__nav a:focus {
+	color: #fff;
+	background: rgba(255, 255, 255, .14);
+	box-shadow: none;
+}
+
+.cnwsbooking-shell__nav a:focus-visible {
+	outline: 2px solid #93c5fd;
+	outline-offset: 2px;
+}
+
+.cnwsbooking-shell__nav a.is-active {
+	color: #fff;
+	background: rgba(255, 255, 255, .18);
+	font-weight: 600;
+}
+
+.cnwsbooking-shell__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 14px 0 0;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.cnwsbooking-shell__tabs a {
+	display: inline-flex;
+	padding: 10px 14px;
+	border: 1px solid transparent;
+	border-bottom: 0;
+	border-radius: 10px 10px 0 0;
+	color: #374151;
+	text-decoration: none;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.cnwsbooking-shell__tabs a.is-active {
+	margin-bottom: -1px;
+	border-color: #dcdcde;
+	background: #fff;
+	color: #111827;
+}
+
+@media (max-width: 782px) {
+	.cnwsbooking-shell__bar {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 8px;
+		padding: 12px;
+	}
+
+	.cnwsbooking-shell__nav a {
+		min-height: 34px;
+		padding: 0 12px;
+	}
+}
+
+/* Customers A–Z register. */
+.cnwsbooking-customer-register {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0 0 14px;
+}
+
+.cnwsbooking-customer-register a,
+.cnwsbooking-customer-register span {
+	display: inline-grid;
+	place-items: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 6px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.cnwsbooking-customer-register span {
+	color: #a7aaad;
+	background: #f6f7f7;
+}
+
+.cnwsbooking-customer-register a.is-active {
+	border-color: #111827;
+	background: #111827;
+	color: #fff;
+}
+
+/* Settings: the pages are a menu in the left side and the page itself is on the right, like Hotel's settings. */
+/* Below the side menu's width the settings are a row of tabs, where group headings would only break the row. */
+.cnwsbooking-shell__group {
+	display: none;
+}
+
+.cnwsbooking-shell__block {
+	display: contents;
+}
+
+@media (min-width: 961px) {
+	.wrap:has(> .cnwsbooking-shell.is-side) {
+		display: grid;
+		grid-template-columns: 240px minmax(0, 1fr);
+		column-gap: 24px;
+		align-items: start;
+	}
+
+	.wrap:has(> .cnwsbooking-shell.is-side) > * {
+		grid-column: 2;
+		min-width: 0;
+	}
+
+	.wrap > .cnwsbooking-shell.is-side {
+		display: contents;
+	}
+
+	.cnwsbooking-shell.is-side > .cnwsbooking-shell__bar {
+		grid-column: 1 / -1;
+		grid-row: 1;
+		margin: 10px 0 18px;
+	}
+
+	.cnwsbooking-shell.is-side > .cnwsbooking-shell__tabs {
+		position: sticky;
+		top: 46px;
+		grid-column: 1;
+		grid-row: 2 / span 40;
+		flex-direction: column;
+		flex-wrap: nowrap;
+		gap: 2px;
+		margin: 0;
+		padding: 8px;
+		border: 1px solid #dcdcde;
+		border-radius: 12px;
+		background: #fff;
+	}
+
+	/* A group is one block in its colour: the heading and its pages, with the colour as a border on the left. */
+	.cnwsbooking-shell__block {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		margin-top: 8px;
+		padding: 6px;
+		border-left: 4px solid #8c8f94;
+		border-radius: 8px;
+		background: #f6f7f7;
+	}
+
+	.cnwsbooking-shell__block:first-child {
+		margin-top: 0;
+	}
+
+	.cnwsbooking-shell__group {
+		display: block;
+		padding: 4px 6px 2px;
+		color: #1d2327;
+		font-size: 11px;
+		font-weight: 700;
+		letter-spacing: .03em;
+		text-transform: uppercase;
+	}
+
+	.cnwsbooking-shell__block.is-business {
+		border-color: #2271b1;
+		background: #eef5fb;
+	}
+
+	.cnwsbooking-shell__block.is-booking {
+		border-color: #1e7e34;
+		background: #edfaef;
+	}
+
+	.cnwsbooking-shell__block.is-online {
+		border-color: #8c5bd6;
+		background: #f5f0fc;
+	}
+
+	.cnwsbooking-shell__block.is-mails {
+		border-color: #0a7d8c;
+		background: #e8f6f7;
+	}
+
+	.cnwsbooking-shell__block.is-sales {
+		border-color: #c26a00;
+		background: #fdf3e6;
+	}
+
+	.cnwsbooking-shell__block.is-system {
+		border-color: #50575e;
+		background: #f0f0f1;
+	}
+
+	.cnwsbooking-shell__block.is-other {
+		border-color: #8c8f94;
+	}
+
+	.cnwsbooking-shell.is-side > .cnwsbooking-shell__tabs a {
+		padding: 10px 12px;
+		border: 0;
+		border-radius: 8px;
+		white-space: normal;
+	}
+
+	.cnwsbooking-shell.is-side > .cnwsbooking-shell__tabs a:hover,
+	.cnwsbooking-shell.is-side > .cnwsbooking-shell__tabs a:focus {
+		background: rgba(255, 255, 255, .7);
+	}
+
+	.cnwsbooking-shell.is-side > .cnwsbooking-shell__tabs a.is-active {
+		margin: 0;
+		background: #111827;
+		color: #fff;
+	}
+}
+
+/* The pages of one section, such as each module's opening hours, as tabs above the page. */
+.cnwsbooking-shell__subtabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 16px;
+}
+
+.cnwsbooking-shell__subtabs a {
+	padding: 7px 14px;
+	border: 1px solid #c3c4c7;
+	border-radius: 999px;
+	background: #fff;
+	color: #1d2327;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.cnwsbooking-shell__subtabs a:hover,
+.cnwsbooking-shell__subtabs a:focus {
+	border-color: #2271b1;
+	color: #2271b1;
+}
+
+.cnwsbooking-shell__subtabs a.is-active {
+	border-color: #111827;
+	background: #111827;
+	color: #fff;
+}
+
+@media (min-width: 961px) {
+	.cnwsbooking-shell.is-side > .cnwsbooking-shell__subtabs {
+		grid-column: 2;
+	}
+}

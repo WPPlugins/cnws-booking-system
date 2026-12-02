@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cnwsbooking/booking-form",
+	"title": "Booking form",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Lets customers choose a service and a free time and book it.",
+	"keywords": [ "booking", "appointment", "reservation" ],
+	"textdomain": "cnws-booking-system",
+	"attributes": {
+		"providers": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "wide" ]
+	},
+	"editorScript": "cnwsbooking-form-editor",
+	"viewScript": "cnwsbooking-form",
+	"style": "cnwsbooking-form"
+}

@@ -1,0 +1,1093 @@
+.cnwsbooking-calendar-page {
+	--cnwsbooking-border: #c3c9d1;
+	--cnwsbooking-border-strong: #8b95a3;
+	--cnwsbooking-surface: #fff;
+	--cnwsbooking-surface-subtle: #f7f8fa;
+	--cnwsbooking-muted: #edf0f3;
+	--cnwsbooking-weekend: #e9edf2;
+	--cnwsbooking-today: #fff7d6;
+	--cnwsbooking-available: #fff;
+	--cnwsbooking-closed: #dfe3e8;
+	--cnwsbooking-blocked: #eee8df;
+	--cnwsbooking-block: #d63638;
+	--cnwsbooking-event: #235d91;
+	--cnwsbooking-event-focus: #17466f;
+	--cnwsbooking-rail-width: 232px;
+	--cnwsbooking-row-height: 84px;
+	--cnwsbooking-day-gap: 0px;
+	box-sizing: border-box;
+	max-width: 100%;
+	color: #1d2327;
+}
+
+.cnwsbooking-calendar-page *,
+.cnwsbooking-calendar-page *::before,
+.cnwsbooking-calendar-page *::after {
+	box-sizing: border-box;
+}
+
+.cnwsbooking-calendar-page-header,
+.cnwsbooking-calendar-toolbar,
+.cnwsbooking-calendar-group-label,
+.cnwsbooking-calendar-resource,
+.cnwsbooking-calendar-drawer > header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.cnwsbooking-calendar-page-header {
+	gap: 16px;
+	margin: 20px 0 16px;
+}
+
+.cnwsbooking-calendar-page-header h1 {
+	margin: 0 0 3px;
+	font-size: 24px;
+}
+
+.cnwsbooking-calendar-page-header p {
+	max-width: 720px;
+	margin: 0;
+	color: #50575e;
+}
+
+.cnwsbooking-calendar-preview-badge {
+	padding: 5px 10px;
+	border: 1px solid #9caabd;
+	border-radius: 999px;
+	background: #edf2f7;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.cnwsbooking-calendar-toolbar {
+	position: relative;
+	z-index: 35;
+	flex-wrap: wrap;
+	gap: 12px 20px;
+	min-height: 72px;
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--cnwsbooking-border-strong);
+	background: var(--cnwsbooking-surface-subtle);
+}
+
+.cnwsbooking-calendar-navigation,
+.cnwsbooking-calendar-view-form,
+.cnwsbooking-calendar-filter-actions,
+.cnwsbooking-calendar-toolbar-primary,
+.cnwsbooking-calendar-toolbar-controls {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.cnwsbooking-calendar-toolbar-primary {
+	min-width: 0;
+}
+
+.cnwsbooking-calendar-toolbar-controls {
+	margin-left: auto;
+}
+
+.cnwsbooking-calendar-navigation {
+	gap: 0;
+	flex: 0 0 auto;
+}
+
+/* Every toolbar control is 36px high; WordPress gives buttons (.wp-core-ui .button) and selects different heights of their own. */
+.cnwsbooking-calendar-toolbar .cnwsbooking-calendar-navigation .button,
+.cnwsbooking-calendar-toolbar .cnwsbooking-calendar-filter-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 36px;
+	min-height: 36px;
+	margin: 0;
+	border-color: #8c8f94;
+	line-height: 1;
+}
+
+.cnwsbooking-calendar-navigation .button + .button {
+	margin-left: -1px;
+}
+
+.cnwsbooking-calendar-navigation .button:first-child {
+	border-radius: 5px 0 0 5px;
+}
+
+.cnwsbooking-calendar-navigation .button:last-child {
+	border-radius: 0 5px 5px 0;
+}
+
+.cnwsbooking-calendar-navigation .cnwsbooking-calendar-today-button {
+	border-radius: 0;
+	font-weight: 600;
+}
+
+.cnwsbooking-calendar-icon-button {
+	width: 36px;
+	padding: 0;
+}
+
+/*
+ * WordPress gives button icons a 1.9 line height and top alignment (.wp-core-ui .button .dashicons), which pushes the
+ * glyph below the middle; the extra .wp-core-ui keeps this rule ahead of it on every screen width.
+ */
+.wp-core-ui .cnwsbooking-calendar-toolbar .button .dashicons {
+	display: block;
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	font-size: 18px;
+	line-height: 18px;
+	vertical-align: middle;
+}
+
+/* Hover, focus and press change colours only, so the period arrows and the filter button never shift. */
+.wp-core-ui .cnwsbooking-calendar-toolbar .button:hover,
+.wp-core-ui .cnwsbooking-calendar-toolbar .button:focus,
+.wp-core-ui .cnwsbooking-calendar-toolbar .button:active {
+	height: 36px;
+	min-height: 36px;
+	margin-top: 0;
+	margin-bottom: 0;
+	transform: none;
+}
+
+.cnwsbooking-calendar-navigation .button:hover,
+.cnwsbooking-calendar-navigation .button:focus {
+	position: relative;
+	z-index: 1;
+}
+
+.cnwsbooking-calendar-filter-toggle {
+	gap: 6px;
+	padding: 0 12px;
+}
+
+.cnwsbooking-calendar-current-period {
+	display: grid;
+	gap: 2px;
+	min-width: 205px;
+	padding-left: 4px;
+}
+
+.cnwsbooking-calendar-current-period span {
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+.cnwsbooking-calendar-current-period strong {
+	font-size: 14px;
+	line-height: 1.25;
+}
+
+.cnwsbooking-calendar-control {
+	display: grid;
+	grid-template-columns: auto minmax(92px, auto);
+	align-items: center;
+	gap: 6px;
+}
+
+.cnwsbooking-calendar-control > span {
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.cnwsbooking-calendar-view-form select,
+.cnwsbooking-calendar-filter-panel select {
+	min-height: 36px;
+	margin: 0;
+	border-color: #8c8f94;
+}
+
+/* Module admin styles give their own selects a larger minimum height; the toolbar keeps one height. */
+.cnwsbooking-calendar-toolbar .cnwsbooking-calendar-view-form select {
+	box-sizing: border-box;
+	height: 36px;
+	min-height: 36px;
+	line-height: 34px;
+}
+
+.cnwsbooking-calendar-filters {
+	position: relative;
+}
+
+.cnwsbooking-calendar-filters > summary {
+	display: inline-flex;
+	gap: 6px;
+	list-style: none;
+	cursor: pointer;
+}
+
+.cnwsbooking-calendar-filters[open] > summary {
+	border-color: #2271b1;
+	background: #eef6fc;
+	color: #135e96;
+}
+
+/* The count is display: inline-grid, so the hidden attribute alone would not hide it when empty. */
+.cnwsbooking-calendar-filter-count[hidden] {
+	display: none;
+}
+
+.cnwsbooking-calendar-filter-count {
+	line-height: 19px;
+	display: inline-grid;
+	min-width: 19px;
+	height: 19px;
+	place-items: center;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: #2271b1;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.cnwsbooking-calendar-filters > summary::-webkit-details-marker {
+	display: none;
+}
+
+.cnwsbooking-calendar-filter-panel {
+	position: absolute;
+	z-index: 45;
+	top: calc(100% + 8px);
+	right: 0;
+	width: min(440px, calc(100vw - 52px));
+	padding: 16px;
+	border: 1px solid var(--cnwsbooking-border-strong);
+	border-radius: 6px;
+	background: var(--cnwsbooking-surface);
+	box-shadow: 0 12px 32px rgba(20, 35, 50, .18);
+}
+
+.cnwsbooking-calendar-filter-panel label {
+	display: grid;
+	gap: 5px;
+	margin-bottom: 12px;
+	font-weight: 600;
+}
+
+.cnwsbooking-calendar-filter-panel select[multiple] {
+	width: 100%;
+	min-height: 78px;
+}
+
+.cnwsbooking-calendar-filter-actions {
+	justify-content: flex-end;
+	padding-top: 4px;
+}
+
+.cnwsbooking-calendar-shell {
+	position: relative;
+	min-width: 0;
+	overflow: visible;
+	border: 1px solid var(--cnwsbooking-border-strong);
+	border-radius: 7px;
+	background: var(--cnwsbooking-surface);
+	box-shadow: 0 1px 2px rgba(20, 35, 50, .06);
+}
+
+.cnwsbooking-calendar-scroll {
+	max-height: calc(100vh - 250px);
+	min-height: 340px;
+	overflow: auto;
+	overscroll-behavior: contain;
+	scrollbar-gutter: stable;
+}
+
+.cnwsbooking-calendar-grid {
+	display: grid;
+	grid-template-columns: var(--cnwsbooking-rail-width) minmax(max(720px, var(--cnwsbooking-time-width, 0px)), 1fr);
+	min-width: calc(var(--cnwsbooking-rail-width) + max(720px, var(--cnwsbooking-time-width, 0px)));
+}
+
+.cnwsbooking-calendar-corner,
+.cnwsbooking-calendar-axis {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	min-height: 74px;
+	border-bottom: 1px solid var(--cnwsbooking-border-strong);
+	background: var(--cnwsbooking-surface-subtle);
+}
+
+.cnwsbooking-calendar-corner {
+	left: 0;
+	z-index: 30;
+	display: flex;
+	align-items: center;
+	padding: 18px 14px;
+	border-right: 1px solid var(--cnwsbooking-border-strong);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+.cnwsbooking-calendar-days,
+.cnwsbooking-calendar-guides {
+	display: grid;
+	grid-template-columns: repeat(var(--cnwsbooking-period, 1), minmax(120px, 1fr));
+	width: 100%;
+	height: 100%;
+}
+
+.cnwsbooking-calendar-grid[data-mode="time"] .cnwsbooking-calendar-days,
+.cnwsbooking-calendar-grid[data-mode="time"] .cnwsbooking-calendar-guides {
+	grid-template-columns: repeat(var(--cnwsbooking-period, 1), minmax(340px, 1fr));
+	column-gap: var(--cnwsbooking-day-gap);
+}
+
+/* A visible pause between days, so 17:00 one day does not run into 09:00 the next. */
+.cnwsbooking-calendar-grid[data-mode="time"] {
+	--cnwsbooking-day-gap: 18px;
+}
+
+.cnwsbooking-calendar-day-heading {
+	display: grid;
+	grid-template-rows: auto 22px;
+	align-content: stretch;
+	border-right: 1px solid var(--cnwsbooking-border);
+	text-align: center;
+}
+
+.cnwsbooking-calendar-day-title {
+	display: flex;
+	align-items: baseline;
+	justify-content: center;
+	gap: 6px;
+	padding: 9px 10px 6px;
+}
+
+.cnwsbooking-calendar-day-title span {
+	color: #50575e;
+}
+
+.cnwsbooking-calendar-hour-scale {
+	position: relative;
+	display: block;
+	border-top: 1px solid #dfe3e8;
+	color: #646970;
+	font-size: 10px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Each label sits on its hour line; the first and last stay inside the day. */
+.cnwsbooking-calendar-hour-scale span {
+	position: absolute;
+	bottom: 3px;
+	left: var(--cnwsbooking-left, 0);
+	transform: translateX(-50%);
+	white-space: nowrap;
+}
+
+.cnwsbooking-calendar-hour-scale span:first-child {
+	transform: translateX(3px);
+}
+
+.cnwsbooking-calendar-hour-scale span:last-child {
+	transform: translateX(calc(-100% - 3px));
+}
+
+/* Labels that would overlap at the current zoom are skipped; the hour lines stay. */
+.cnwsbooking-calendar-hour-scale .is-skipped {
+	visibility: hidden;
+}
+
+.cnwsbooking-calendar-grid[data-mode="date"] .cnwsbooking-calendar-day-heading {
+	grid-template-rows: 1fr;
+}
+
+.cnwsbooking-calendar-day-heading.is-weekend,
+.cnwsbooking-calendar-guide.is-weekend {
+	background-color: var(--cnwsbooking-weekend);
+}
+
+.cnwsbooking-calendar-day-heading.is-today {
+	box-shadow: inset 0 -3px #c99800;
+	background-color: var(--cnwsbooking-today);
+}
+
+.cnwsbooking-calendar-guide.is-today {
+	box-shadow: inset 2px 0 #d6a800, inset -1px 0 #d6a800;
+}
+
+.cnwsbooking-calendar-group-label,
+.cnwsbooking-calendar-group-divider {
+	border-top: 1px solid #7e8997;
+	border-bottom: 1px solid #7e8997;
+	background: #e4e8ed;
+}
+
+.cnwsbooking-calendar-group-label {
+	position: sticky;
+	left: 0;
+	z-index: 15;
+	border-right: 1px solid var(--cnwsbooking-border-strong);
+}
+
+.cnwsbooking-calendar-group-label button {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	width: 100%;
+	min-height: 38px;
+	padding: 8px 12px;
+	border: 0;
+	background: transparent;
+	color: #1d2327;
+	font-weight: 700;
+	text-align: left;
+	cursor: pointer;
+}
+
+.cnwsbooking-calendar-group-label button:hover,
+.cnwsbooking-calendar-group-label button:focus-visible {
+	background: #d9e0e7;
+	color: #135e96;
+	outline: 2px solid #2271b1;
+	outline-offset: -2px;
+}
+
+.cnwsbooking-calendar-group-label small {
+	margin-left: auto;
+	padding: 1px 6px;
+	border-radius: 9px;
+	border: 1px solid #c5ccd4;
+	background: #fff;
+	font-weight: 600;
+}
+
+.cnwsbooking-calendar-group-label button[aria-expanded="false"] .dashicons {
+	transform: rotate(-90deg);
+}
+
+.cnwsbooking-calendar-resource,
+.cnwsbooking-calendar-row {
+	box-sizing: border-box;
+	min-height: var(--cnwsbooking-row-height);
+	border-bottom: 1px solid #b8c0ca;
+}
+
+.cnwsbooking-calendar-resource {
+	position: sticky;
+	left: 0;
+	z-index: 10;
+	display: grid;
+	align-content: center;
+	padding: 10px 13px;
+	border-right: 1px solid var(--cnwsbooking-border-strong);
+	background: var(--cnwsbooking-surface);
+}
+
+.cnwsbooking-calendar-resource strong {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cnwsbooking-calendar-resource span {
+	font-size: 12px;
+	color: #646970;
+}
+
+.cnwsbooking-calendar-row {
+	position: relative;
+	min-width: 720px;
+	background: repeating-linear-gradient(135deg, #edf0f3 0, #edf0f3 8px, #e8ebef 8px, #e8ebef 16px);
+	overflow: hidden;
+}
+
+.cnwsbooking-calendar-grid[data-mode="time"][data-slot-selection-enabled="true"] .cnwsbooking-calendar-row {
+	cursor: crosshair;
+}
+
+.cnwsbooking-calendar-grid[data-mode="time"] .cnwsbooking-calendar-axis,
+.cnwsbooking-calendar-grid[data-mode="time"] .cnwsbooking-calendar-row {
+	min-width: max(calc(var(--cnwsbooking-period, 1) * 340px), var(--cnwsbooking-time-width, 0px));
+}
+
+/* Hour lines lie over open time and under bookings, so the hours can be counted in every row. */
+.cnwsbooking-calendar-guides {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+}
+
+.cnwsbooking-calendar-guide {
+	border-right: 1px solid var(--cnwsbooking-border);
+}
+
+.cnwsbooking-calendar-grid[data-mode="time"] .cnwsbooking-calendar-guide {
+	border-right: 0;
+}
+
+.cnwsbooking-calendar-grid[data-mode="time"] .cnwsbooking-calendar-guide.is-weekend {
+	background-color: transparent;
+}
+
+.cnwsbooking-calendar-grid[data-mode="time"] .cnwsbooking-calendar-guide {
+	background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(var(--cnwsbooking-hour-step, 8.333%) - 1px), rgba(92, 105, 119, .22) calc(var(--cnwsbooking-hour-step, 8.333%) - 1px), rgba(92, 105, 119, .22) var(--cnwsbooking-hour-step, 8.333%));
+}
+
+.cnwsbooking-calendar-availability,
+.cnwsbooking-calendar-events {
+	position: absolute;
+	inset: 0;
+}
+
+.cnwsbooking-calendar-available,
+.cnwsbooking-calendar-block,
+.cnwsbooking-calendar-day-state,
+.cnwsbooking-calendar-event {
+	position: absolute;
+	left: var(--cnwsbooking-left, 0);
+	width: var(--cnwsbooking-width, 0);
+}
+
+.cnwsbooking-calendar-buffer {
+	position: absolute;
+	z-index: 2;
+	top: 6px;
+	bottom: 6px;
+	left: var(--cnwsbooking-left, 0);
+	width: var(--cnwsbooking-width, 0);
+	border-radius: 3px;
+	background: repeating-linear-gradient(135deg, rgba(81, 99, 124, .28) 0, rgba(81, 99, 124, .28) 4px, rgba(81, 99, 124, .08) 4px, rgba(81, 99, 124, .08) 8px);
+	pointer-events: none;
+}
+
+/* Closed time is clearly grey and hatched, so open time and blocks stand out in every row. */
+.cnwsbooking-calendar-day-state {
+	position: absolute;
+	inset-block: 0;
+	border-right: 1px solid rgba(112, 123, 136, .28);
+	background: repeating-linear-gradient(135deg, var(--cnwsbooking-closed) 0, var(--cnwsbooking-closed) 6px, #e9ecf0 6px, #e9ecf0 12px);
+}
+
+.cnwsbooking-calendar-day-state.is-blocked_by_exception {
+	background: repeating-linear-gradient(135deg, rgba(185, 159, 124, .18) 0, rgba(185, 159, 124, .18) 6px, rgba(185, 159, 124, .08) 6px, rgba(185, 159, 124, .08) 12px);
+}
+
+.cnwsbooking-calendar-block {
+	z-index: 1;
+	top: 4px;
+	bottom: 4px;
+	border: 1px solid rgba(214, 54, 56, .55);
+	border-left: 3px solid var(--cnwsbooking-block);
+	border-radius: 3px;
+	background: repeating-linear-gradient(135deg, rgba(214, 54, 56, .22) 0, rgba(214, 54, 56, .22) 5px, rgba(214, 54, 56, .1) 5px, rgba(214, 54, 56, .1) 10px);
+	pointer-events: auto;
+	cursor: help;
+}
+
+.cnwsbooking-calendar-available {
+	top: 4px;
+	bottom: 4px;
+	border: 1px solid #7fbf98;
+	border-radius: 3px;
+	background: var(--cnwsbooking-available);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7);
+}
+
+.cnwsbooking-calendar-event {
+	z-index: 3;
+	top: 6px;
+	bottom: 6px;
+	display: grid;
+	align-content: center;
+	min-width: 3px;
+	padding: 3px 8px;
+	line-height: 1.3;
+	overflow: hidden;
+	border: 1px solid #174b72;
+	border-left-width: 4px;
+	border-radius: 6px;
+	background: var(--cnwsbooking-event);
+	box-shadow: 0 1px 3px rgba(17, 46, 73, .25);
+	color: #fff;
+	text-align: left;
+	cursor: pointer;
+}
+
+/*
+ * A booking split by free time on this resource (a practitioner during the customer's wait): one label over
+ * the whole booking, the working parts as blocks below it, and the free time open for other bookings.
+ */
+.cnwsbooking-calendar-event.is-split {
+	display: block;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: #1d2327;
+	pointer-events: none;
+}
+
+.cnwsbooking-calendar-event.is-split > .cnwsbooking-calendar-split-label {
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	display: block;
+	height: 44px;
+	padding: 5px 8px;
+	overflow: hidden;
+	line-height: 1.3;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	border: 1px solid #9fb6cc;
+	border-left: 4px solid var(--cnwsbooking-event);
+	border-radius: 6px 6px 0 0;
+	background: #eaf1f8;
+	pointer-events: auto;
+}
+
+.cnwsbooking-calendar-split-label > strong {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Customer and time share the second line. */
+.cnwsbooking-calendar-event .cnwsbooking-calendar-split-label small,
+.cnwsbooking-calendar-event .cnwsbooking-calendar-split-label time {
+	display: inline;
+}
+
+.cnwsbooking-calendar-split-label small + time::before {
+	content: " · ";
+}
+
+.cnwsbooking-calendar-split-label time,
+.cnwsbooking-calendar-split-label small {
+	font-size: 11px;
+	color: #3c434a;
+}
+
+.cnwsbooking-calendar-event.is-split > .cnwsbooking-calendar-part {
+	position: absolute;
+	bottom: 0;
+	left: var(--cnwsbooking-left, 0);
+	width: var(--cnwsbooking-width, 0);
+	height: 24px;
+	border-radius: 0 0 5px 5px;
+	background: var(--cnwsbooking-event);
+	pointer-events: auto;
+}
+
+.cnwsbooking-calendar-event.is-split > .cnwsbooking-calendar-part.is-wait {
+	background: repeating-linear-gradient(135deg, #7d9cb8 0, #7d9cb8 4px, #a9bfd3 4px, #a9bfd3 8px);
+}
+
+.cnwsbooking-calendar-event.is-split:hover > .cnwsbooking-calendar-split-label,
+.cnwsbooking-calendar-event.is-split:focus-visible > .cnwsbooking-calendar-split-label {
+	background: #d8e6f3;
+}
+
+.cnwsbooking-calendar-event.is-split:hover,
+.cnwsbooking-calendar-event.is-split:focus-visible {
+	background: transparent;
+	box-shadow: none;
+}
+
+/* A short booking opens up on hover or keyboard focus, so its text can be read without opening it. */
+.cnwsbooking-calendar-event:not(.is-split):hover,
+.cnwsbooking-calendar-event:not(.is-split):focus-visible {
+	z-index: 6;
+	min-width: 190px;
+}
+
+/* A card too narrow for text is a plain block; its title, time and customer are in the tooltip. */
+.cnwsbooking-calendar-event {
+	container-type: inline-size;
+}
+
+@container (max-width: 40px) {
+	.cnwsbooking-calendar-events .cnwsbooking-calendar-event > strong,
+	.cnwsbooking-calendar-events .cnwsbooking-calendar-event > time,
+	.cnwsbooking-calendar-events .cnwsbooking-calendar-event > small,
+	.cnwsbooking-calendar-events .cnwsbooking-calendar-event > em {
+		display: none;
+	}
+}
+
+/* Waiting time inside a booking: the resource is still held, but nobody works on it. */
+.cnwsbooking-calendar-segment {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--cnwsbooking-left, 0);
+	width: var(--cnwsbooking-width, 0);
+	background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .3) 0, rgba(255, 255, 255, .3) 4px, rgba(255, 255, 255, .1) 4px, rgba(255, 255, 255, .1) 8px);
+	pointer-events: none;
+}
+
+.cnwsbooking-calendar-event > :not(.cnwsbooking-calendar-segment) {
+	position: relative;
+}
+
+.cnwsbooking-calendar-event.is-wait {
+	border-style: dashed;
+	border-color: #5d7d97;
+	background: repeating-linear-gradient(135deg, #f4f7fa 0, #f4f7fa 5px, #e7edf3 5px, #e7edf3 10px);
+	box-shadow: none;
+	color: #1d2327;
+}
+
+.cnwsbooking-calendar-event.is-wait em {
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.cnwsbooking-calendar-event:hover,
+.cnwsbooking-calendar-event:focus-visible {
+	background: var(--cnwsbooking-event-focus);
+	box-shadow: 0 2px 7px rgba(17, 46, 73, .32);
+	outline: 3px solid #72b5ea;
+	outline-offset: 1px;
+}
+
+.cnwsbooking-calendar-event strong,
+.cnwsbooking-calendar-event time,
+.cnwsbooking-calendar-event small {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cnwsbooking-calendar-event time,
+.cnwsbooking-calendar-event small {
+	font-size: 11px;
+	opacity: .88;
+}
+
+.cnwsbooking-calendar-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	min-height: 250px;
+	padding: 38px 24px;
+	background: linear-gradient(180deg, #fff 0, #fafbfc 100%);
+	color: #50575e;
+}
+
+.cnwsbooking-calendar-empty-icon {
+	display: grid;
+	flex: 0 0 56px;
+	height: 56px;
+	place-items: center;
+	border: 1px solid #c8d1db;
+	border-radius: 50%;
+	background: #eef3f7;
+	color: #356382;
+}
+
+.cnwsbooking-calendar-empty-icon .dashicons {
+	width: 28px;
+	height: 28px;
+	font-size: 28px;
+}
+
+.cnwsbooking-calendar-empty-content {
+	max-width: 560px;
+}
+
+.cnwsbooking-calendar-empty h2 {
+	margin: 0 0 5px;
+	color: #1d2327;
+	font-size: 18px;
+}
+
+.cnwsbooking-calendar-empty p {
+	margin: 0;
+}
+
+.cnwsbooking-calendar-empty-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.cnwsbooking-calendar-drawer-backdrop {
+	position: fixed;
+	z-index: 99998;
+	inset: 0;
+	background: rgba(20, 28, 36, .46);
+	backdrop-filter: blur(1px);
+}
+
+.cnwsbooking-calendar-drawer {
+	position: fixed;
+	z-index: 99999;
+	top: 32px;
+	right: 0;
+	bottom: 0;
+	width: min(480px, calc(100vw - 48px));
+	border-left: 1px solid var(--cnwsbooking-border-strong);
+	background: var(--cnwsbooking-surface);
+	box-shadow: -12px 0 36px rgba(18, 29, 40, .24);
+}
+
+.cnwsbooking-calendar-drawer > header {
+	gap: 16px;
+	min-height: 78px;
+	padding: 15px 18px;
+	border-bottom: 1px solid var(--cnwsbooking-border-strong);
+	background: var(--cnwsbooking-surface-subtle);
+}
+
+.cnwsbooking-calendar-drawer > header span {
+	font-size: 12px;
+	font-weight: 600;
+	color: #646970;
+	text-transform: uppercase;
+}
+
+.cnwsbooking-calendar-drawer h2 {
+	margin: 3px 0 0;
+	font-size: 21px;
+	line-height: 1.25;
+}
+
+.cnwsbooking-calendar-drawer-close {
+	display: grid;
+	width: 38px;
+	height: 38px;
+	place-items: center;
+	border: 1px solid var(--cnwsbooking-border);
+	border-radius: 5px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.cnwsbooking-calendar-drawer-close:hover,
+.cnwsbooking-calendar-drawer-close:focus-visible {
+	border-color: #2271b1;
+	color: #135e96;
+	outline: 2px solid #72b5ea;
+	outline-offset: 1px;
+}
+
+.cnwsbooking-calendar-drawer-body {
+	box-sizing: border-box;
+	height: calc(100% - 78px);
+	padding: 20px;
+	overflow: auto;
+	overflow-x: hidden;
+}
+
+.cnwsbooking-calendar-drawer section {
+	margin: 0 0 20px;
+	padding: 0 0 18px;
+	border-bottom: 1px solid var(--cnwsbooking-border);
+}
+
+.cnwsbooking-calendar-drawer h3 {
+	margin: 0 0 9px;
+	font-size: 13px;
+	letter-spacing: .035em;
+	text-transform: uppercase;
+}
+
+.cnwsbooking-calendar-action-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	margin: 0 0 8px;
+}
+
+.cnwsbooking-calendar-action-fields label {
+	display: grid;
+	gap: 4px;
+	font-weight: 600;
+}
+
+.cnwsbooking-calendar-action-fields input,
+.cnwsbooking-calendar-action-fields select,
+.cnwsbooking-calendar-action-fields textarea {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+}
+
+.cnwsbooking-calendar-drawer details summary {
+	margin: 0 0 10px;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: .035em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.cnwsbooking-calendar-drawer details .cnwsbooking-calendar-action-fields {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.cnwsbooking-calendar-drawer-actions .description {
+	margin: 0 0 10px;
+}
+
+.cnwsbooking-calendar-drawer dl {
+	display: grid;
+	grid-template-columns: minmax(100px, 1fr) 2fr;
+	gap: 8px 14px;
+}
+
+.cnwsbooking-calendar-drawer dt {
+	font-weight: 600;
+}
+
+.cnwsbooking-calendar-drawer dd {
+	min-width: 0;
+	margin: 0;
+	overflow-wrap: anywhere;
+	white-space: pre-line;
+}
+
+.cnwsbooking-calendar-drawer ol,
+.cnwsbooking-calendar-drawer ul {
+	margin: 0;
+	padding-left: 20px;
+}
+
+.cnwsbooking-calendar-drawer li {
+	margin-bottom: 9px;
+}
+
+body.cnwsbooking-calendar-drawer-open {
+	overflow: hidden;
+}
+
+@media (max-width: 1280px) {
+	.cnwsbooking-calendar-page {
+		--cnwsbooking-rail-width: 200px;
+	}
+
+	.cnwsbooking-calendar-toolbar {
+		align-items: flex-end;
+	}
+
+	.cnwsbooking-calendar-toolbar-controls {
+		flex-basis: 100%;
+		justify-content: flex-end;
+	}
+}
+
+@media (max-width: 1024px) {
+	.cnwsbooking-calendar-toolbar-primary,
+	.cnwsbooking-calendar-toolbar-controls {
+		width: 100%;
+	}
+
+	/* View and period stay first on narrow screens. */
+	.cnwsbooking-calendar-toolbar-controls {
+		justify-content: flex-start;
+	}
+
+	.cnwsbooking-calendar-view-form {
+		order: -1;
+	}
+
+	.cnwsbooking-calendar-filters {
+		margin-left: auto;
+	}
+
+	.cnwsbooking-calendar-scroll {
+		max-height: calc(100vh - 330px);
+	}
+}
+
+@media (max-width: 782px) {
+	.cnwsbooking-calendar-page {
+		--cnwsbooking-rail-width: 165px;
+		width: auto;
+		margin-right: 10px;
+	}
+
+	.cnwsbooking-calendar-page-header {
+		align-items: flex-start;
+	}
+
+	.cnwsbooking-calendar-toolbar {
+		align-items: stretch;
+		gap: 10px;
+		padding: 10px;
+	}
+
+	.cnwsbooking-calendar-toolbar-primary,
+	.cnwsbooking-calendar-toolbar-controls {
+		align-items: stretch;
+		flex-wrap: wrap;
+	}
+
+	/* Filters lines up with the selects, not with their labels. */
+	.cnwsbooking-calendar-toolbar-controls {
+		align-items: flex-end;
+	}
+
+	.cnwsbooking-calendar-current-period {
+		min-width: 180px;
+		flex: 1 1 180px;
+	}
+
+	.cnwsbooking-calendar-view-form {
+		flex: 1 1 100%;
+		flex-wrap: wrap;
+	}
+
+	.cnwsbooking-calendar-control {
+		flex: 1 1 150px;
+		grid-template-columns: 1fr;
+		gap: 3px;
+	}
+
+	.cnwsbooking-calendar-control select {
+		width: 100%;
+	}
+
+	.cnwsbooking-calendar-filters {
+		margin-left: auto;
+	}
+
+	.cnwsbooking-calendar-filter-panel {
+		position: fixed;
+		top: auto;
+		right: 10px;
+		left: 10px;
+		width: auto;
+		max-height: calc(100vh - 120px);
+		overflow: auto;
+	}
+
+	.cnwsbooking-calendar-scroll {
+		max-height: calc(100vh - 390px);
+		min-height: 300px;
+	}
+
+	.cnwsbooking-calendar-empty {
+		align-items: flex-start;
+		min-height: 220px;
+		padding: 28px 18px;
+	}
+
+	.cnwsbooking-calendar-drawer {
+		top: 46px;
+		width: min(460px, calc(100vw - 12px));
+	}
+}

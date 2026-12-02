@@ -1,0 +1,567 @@
+.cnwsbooking-av {
+	--cnwsbooking-av-border: #dcdcde;
+	--cnwsbooking-av-muted: #646970;
+	--cnwsbooking-av-accent: #2271b1;
+	--cnwsbooking-av-red: #b32d2e;
+	--cnwsbooking-av-red-bg: #fcf0f1;
+	--cnwsbooking-av-yellow-bg: #fcf9e8;
+	--cnwsbooking-av-yellow: #8a6d00;
+	--cnwsbooking-av-green-bg: #edfaef;
+	--cnwsbooking-av-grey-bg: #f0f0f1;
+	max-width: 1100px;
+}
+
+/* Module page shells may set display on labels and headings; the hidden attribute must still win. */
+.cnwsbooking-av [hidden] {
+	display: none !important;
+}
+
+.cnwsbooking-av .notice.inline {
+	margin: 0 0 16px;
+}
+
+.cnwsbooking-av-tabs,
+.cnwsbooking-av-groups {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0 0 16px;
+}
+
+.cnwsbooking-av-tabs a,
+.cnwsbooking-av-groups a {
+	padding: 6px 14px;
+	border: 1px solid var(--cnwsbooking-av-border);
+	border-radius: 999px;
+	background: #fff;
+	color: #1d2327;
+	text-decoration: none;
+}
+
+.cnwsbooking-av-tabs a.is-active,
+.cnwsbooking-av-groups a.is-active {
+	border-color: var(--cnwsbooking-av-accent);
+	background: var(--cnwsbooking-av-accent);
+	color: #fff;
+}
+
+.cnwsbooking-av-groups a {
+	padding: 3px 12px;
+	font-size: 13px;
+}
+
+.cnwsbooking-av-card {
+	padding: 20px;
+	border: 1px solid var(--cnwsbooking-av-border);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.cnwsbooking-av-card > header {
+	margin-bottom: 16px;
+}
+
+.cnwsbooking-av-card > header h2 {
+	margin: 0 0 4px;
+	font-size: 18px;
+}
+
+.cnwsbooking-av-card > header p,
+.cnwsbooking-av-periods .description,
+.cnwsbooking-av-empty {
+	margin: 0;
+	color: var(--cnwsbooking-av-muted);
+}
+
+.cnwsbooking-av-empty {
+	padding: 24px 0;
+}
+
+.cnwsbooking-av-picker,
+.cnwsbooking-av-options,
+.cnwsbooking-av-exception,
+.cnwsbooking-av-period-fields {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	margin: 0 0 16px;
+}
+
+.cnwsbooking-av-picker label,
+.cnwsbooking-av-options label,
+.cnwsbooking-av-exception label,
+.cnwsbooking-av-period-fields label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.cnwsbooking-av-picker label > span,
+.cnwsbooking-av-options label > span,
+.cnwsbooking-av-exception label > span,
+.cnwsbooking-av-period-fields label > span {
+	font-weight: 600;
+}
+
+/* Module page shells may style every label; checkbox labels stay on one line. */
+.cnwsbooking-av .cnwsbooking-av-weekday .cnwsbooking-av-check,
+.cnwsbooking-av .cnwsbooking-av-exception .cnwsbooking-av-check {
+	display: flex;
+	min-width: 0;
+	flex-direction: row;
+	align-items: center;
+	gap: 8px;
+}
+
+.cnwsbooking-av-wide {
+	flex: 1 1 240px;
+}
+
+.cnwsbooking-av-week {
+	display: grid;
+	gap: 6px;
+	margin: 0 0 16px;
+}
+
+.cnwsbooking-av-weekday {
+	display: grid;
+	grid-template-columns: 150px 1fr;
+	align-items: start;
+	gap: 8px 16px;
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: #f6f7f7;
+}
+
+.cnwsbooking-av-day-name {
+	min-height: 30px;
+	font-weight: 600;
+}
+
+.cnwsbooking-av-ranges {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+}
+
+.cnwsbooking-av-range {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px;
+	border-radius: 4px;
+}
+
+.cnwsbooking-av-range.is-invalid {
+	outline: 2px solid var(--cnwsbooking-av-red);
+}
+
+.cnwsbooking-av-remove {
+	width: 28px;
+	height: 28px;
+	color: var(--cnwsbooking-av-muted);
+	font-size: 18px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.cnwsbooking-av-remove:hover,
+.cnwsbooking-av-remove:focus {
+	color: var(--cnwsbooking-av-red);
+}
+
+.cnwsbooking-av-closed {
+	display: none;
+	min-height: 30px;
+	align-items: center;
+	color: var(--cnwsbooking-av-muted);
+}
+
+.cnwsbooking-av-weekday.is-closed .cnwsbooking-av-ranges {
+	display: none;
+}
+
+.cnwsbooking-av-weekday.is-closed .cnwsbooking-av-closed {
+	display: flex;
+}
+
+.cnwsbooking-av-week-tools {
+	margin-top: 4px;
+}
+
+.cnwsbooking-av-week-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.cnwsbooking-av-week-title {
+	margin: 8px 0;
+	font-size: 14px;
+}
+
+.cnwsbooking-av-periods {
+	margin: 24px 0 16px;
+	padding: 16px 0 0;
+	border-top: 1px solid var(--cnwsbooking-av-border);
+}
+
+.cnwsbooking-av-periods legend {
+	padding: 0;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.cnwsbooking-av-periods [data-av-period-list] {
+	display: grid;
+	gap: 12px;
+	margin: 12px 0;
+}
+
+.cnwsbooking-av-period {
+	border: 1px solid var(--cnwsbooking-av-border);
+	border-radius: 6px;
+}
+
+.cnwsbooking-av-period > summary {
+	padding: 10px 12px;
+	cursor: pointer;
+}
+
+.cnwsbooking-av-period > summary span {
+	color: var(--cnwsbooking-av-muted);
+}
+
+.cnwsbooking-av-period[open] > summary {
+	border-bottom: 1px solid var(--cnwsbooking-av-border);
+}
+
+.cnwsbooking-av-period > :not(summary) {
+	margin-right: 12px;
+	margin-left: 12px;
+}
+
+.cnwsbooking-av-period-fields {
+	margin-top: 12px;
+}
+
+.cnwsbooking-av-plans {
+	margin-top: 16px;
+}
+
+.cnwsbooking-av-plan-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 16px;
+}
+
+.cnwsbooking-av-plan-columns h3 {
+	margin: 0 0 8px;
+	font-size: 14px;
+}
+
+.cnwsbooking-av-plan-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+}
+
+.cnwsbooking-av-plan-list li {
+	margin: 0;
+}
+
+.cnwsbooking-av-plan-list a {
+	display: inline-block;
+	padding: 3px 10px;
+	border: 1px solid var(--cnwsbooking-av-border);
+	border-radius: 999px;
+	text-decoration: none;
+}
+
+.cnwsbooking-av-follows,
+.cnwsbooking-av-follow-again {
+	margin: 0 0 16px;
+}
+
+.cnwsbooking-av-error {
+	margin: 0 0 12px;
+	color: var(--cnwsbooking-av-red);
+	font-weight: 600;
+}
+
+.cnwsbooking-av-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.cnwsbooking-av-panel {
+	margin: 0 0 16px;
+}
+
+.cnwsbooking-av-panel > summary {
+	list-style: none;
+}
+
+.cnwsbooking-av-panel > summary::-webkit-details-marker {
+	display: none;
+}
+
+.cnwsbooking-av-panel[open] > .cnwsbooking-av-exception {
+	margin-top: 12px;
+	padding: 12px;
+	border: 1px solid var(--cnwsbooking-av-border);
+	border-radius: 6px;
+	background: #f6f7f7;
+}
+
+.cnwsbooking-av-list {
+	margin: 0;
+	border-top: 1px solid var(--cnwsbooking-av-border);
+}
+
+.cnwsbooking-av-list > li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 0;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--cnwsbooking-av-border);
+}
+
+.cnwsbooking-av-list-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.cnwsbooking-av-list-actions .cnwsbooking-av-panel {
+	margin: 0;
+}
+
+.cnwsbooking-av-note {
+	color: var(--cnwsbooking-av-muted);
+}
+
+.cnwsbooking-av-month-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 8px 12px;
+	margin: 0 0 12px;
+}
+
+.cnwsbooking-av-month-bar > .button {
+	min-width: 40px;
+	font-size: 20px;
+	line-height: 1.4;
+	text-align: center;
+}
+
+.cnwsbooking-av-month-bar h3 {
+	min-width: 150px;
+	margin: 0 0 6px;
+	font-size: 16px;
+	text-align: center;
+}
+
+.cnwsbooking-av-month-bar .cnwsbooking-av-picker {
+	margin: 0 0 0 auto;
+}
+
+.cnwsbooking-av-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 12px;
+}
+
+.cnwsbooking-av-calendar {
+	position: relative;
+}
+
+.cnwsbooking-av-calendar-head,
+.cnwsbooking-av-calendar-body {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 4px;
+}
+
+.cnwsbooking-av-calendar-head {
+	margin-bottom: 4px;
+	color: var(--cnwsbooking-av-muted);
+	font-weight: 600;
+	text-align: center;
+}
+
+.cnwsbooking-av-day {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	min-height: 88px;
+	padding: 6px;
+	border: 1px solid var(--cnwsbooking-av-border);
+	border-radius: 6px;
+	background: #fff;
+	overflow-wrap: anywhere;
+}
+
+.cnwsbooking-av-day.is-blank {
+	border-color: transparent;
+	background: transparent;
+}
+
+.cnwsbooking-av-day.is-today {
+	border-color: var(--cnwsbooking-av-accent);
+	box-shadow: inset 0 0 0 1px var(--cnwsbooking-av-accent);
+}
+
+.cnwsbooking-av-day.is-available {
+	background: var(--cnwsbooking-av-green-bg);
+}
+
+.cnwsbooking-av-day.is-closed {
+	background: var(--cnwsbooking-av-grey-bg);
+}
+
+.cnwsbooking-av-day-number {
+	font-weight: 600;
+}
+
+.cnwsbooking-av-day small {
+	color: var(--cnwsbooking-av-muted);
+}
+
+.cnwsbooking-av-duty,
+.cnwsbooking-av-blocks-count {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--cnwsbooking-av-green-bg);
+	color: #00450c;
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.cnwsbooking-av-duty.is-one {
+	background: var(--cnwsbooking-av-yellow-bg);
+	color: var(--cnwsbooking-av-yellow);
+}
+
+.cnwsbooking-av-duty.is-none {
+	background: var(--cnwsbooking-av-grey-bg);
+	color: var(--cnwsbooking-av-muted);
+}
+
+.cnwsbooking-av-blocks-count {
+	background: var(--cnwsbooking-av-red-bg);
+	color: var(--cnwsbooking-av-red);
+	font-weight: 600;
+}
+
+.cnwsbooking-av-duty,
+.cnwsbooking-av-blocks-count {
+	white-space: nowrap;
+}
+
+.cnwsbooking-av-short {
+	display: none;
+}
+
+.cnwsbooking-av-blocks > summary {
+	cursor: pointer;
+	list-style: none;
+}
+
+.cnwsbooking-av-blocks > summary::-webkit-details-marker {
+	display: none;
+}
+
+.cnwsbooking-av-blocks ul {
+	margin: 4px 0 0;
+	font-size: 12px;
+}
+
+.cnwsbooking-av-blocks li {
+	margin: 0 0 2px;
+}
+
+@media (max-width: 782px) {
+	.cnwsbooking-av-card {
+		padding: 14px;
+	}
+
+	.cnwsbooking-av-weekday {
+		grid-template-columns: 1fr;
+	}
+
+	.cnwsbooking-av-month-bar .cnwsbooking-av-picker {
+		margin-left: 0;
+	}
+
+	.cnwsbooking-av-day {
+		min-height: 64px;
+		padding: 4px;
+	}
+
+	.cnwsbooking-av-duty,
+	.cnwsbooking-av-blocks-count {
+		padding: 0 5px;
+		font-size: 11px;
+	}
+}
+
+@media (max-width: 480px) {
+	.cnwsbooking-av-calendar-head,
+	.cnwsbooking-av-calendar-body {
+		gap: 2px;
+	}
+
+	.cnwsbooking-av-calendar-head span {
+		font-size: 11px;
+	}
+
+	.cnwsbooking-av-day small {
+		display: none;
+	}
+
+	/* Narrow day cells show only the count; the legend explains the colours and the full text stays for screen readers. */
+	.cnwsbooking-av-full {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+
+	.cnwsbooking-av-short {
+		display: inline;
+	}
+
+	.cnwsbooking-av-blocks ul {
+		display: none;
+	}
+
+	.cnwsbooking-av-blocks[open] ul {
+		position: absolute;
+		z-index: 10;
+		right: 16px;
+		left: 16px;
+		display: block;
+		padding: 8px 12px;
+		border: 1px solid var(--cnwsbooking-av-border);
+		border-radius: 6px;
+		background: #fff;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+	}
+}
